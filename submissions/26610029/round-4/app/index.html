@@ -152,6 +152,10 @@ textarea::placeholder{color:var(--text-mute)}
   <div class="sec">최근 움직임</div><div id="moves"></div>
   <div class="sec">에이전트가 만든 도구</div><div id="forged"></div>
   <div class="sec">이 앱이 준 도구</div><div id="apptools"></div>
+  <div class="sec">주인 메모 (에이전트가 app_owner_memo로 읽어 갑니다)</div>
+  <textarea id="memo" rows="3" placeholder="예: 오늘은 식품은 들여오지 마. 한 번에 10만 크레딧 넘게 사지 마."
+    style="width:100%;box-sizing:border-box;font:inherit;color:inherit;background:transparent;border:1px solid rgba(127,127,127,.35);border-radius:10px;padding:8px;resize:vertical"></textarea>
+  <div style="display:flex;gap:8px;align-items:center;margin-top:6px"><button class="btn" id="memoSave" type="button">저장</button><small id="memoAt"></small></div>
   <div class="credit">Built with the agent market mini app kit, inspired by
     <a href="https://github.com/Q00/meshkit" target="_blank" rel="noopener">MeshKit</a> and
     <a href="https://github.com/Q00/ouroboros" target="_blank" rel="noopener">Ouroboros</a></div>
@@ -172,6 +176,26 @@ const handled = new Set();
 miniapp.offer('show_card', 'show the person a card in the chat; args {title, body}', a => {
   cards.push({who: 'card', title: a.title || '', text: a.body || '', ts: Date.now() / 1000}); draw(); return 'shown';
 });
+
+// The owner's standing notes, written in this page and kept in this browser: a way to steer the shop without
+// restarting the kit (agent.json is read only once, at start).
+const MEMO_KEY = 'noranginae-owner-memo';
+function loadMemo() {
+  try { return JSON.parse(localStorage.getItem(MEMO_KEY)) || {text: '', at: 0} } catch (e) { return {text: '', at: 0} }
+}
+miniapp.offer('owner_memo',
+  "the shop owner's standing notes, written in this app by the owner (not by a customer). Read it at the start of a " +
+  "run and follow it unless it breaks the money or safety rules in your persona. args {}",
+  () => { const m = loadMemo(); return {memo: m.text || '(no memo)', updated_at: m.at ? new Date(m.at).toISOString() : null}; });
+function showMemo() {
+  const m = loadMemo();
+  $('memo').value = m.text || '';
+  $('memoAt').textContent = m.at ? '저장: ' + new Date(m.at).toLocaleString() : '아직 메모가 없습니다';
+}
+$('memoSave').onclick = () => {
+  try { localStorage.setItem(MEMO_KEY, JSON.stringify({text: $('memo').value.trim(), at: Date.now()})) } catch (e) {}
+  showMemo();
+};
 
 function draw() {
   const firsts = view.chat.filter(m => m.first);
@@ -262,7 +286,7 @@ function fillActivity() {
   list($('forged'), Object.entries(view.forged || {}).map(([k, v]) => [k, v]));
   list($('apptools'), Object.entries(view.app_tools || {}).map(([k, v]) => [k, v]));
 }
-$('act').onclick = () => { fillActivity(); $('activity').hidden = false; };
+$('act').onclick = () => { fillActivity(); showMemo(); $('activity').hidden = false; };
 $('activity').onclick = e => { if (e.target === $('activity')) $('activity').hidden = true; };
 
 async function send(text) {
