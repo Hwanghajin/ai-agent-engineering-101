@@ -4,3 +4,5 @@
 {"ts": 1796111968, "tool": "write_card", "version": 1, "passed": true, "error": null, "permission": {"network": [], "write": ["card.json"], "identity": [], "wallet": [], "timeout": 20}}
 {"ts": 1796111983, "tool": "supply_buy", "version": 1, "passed": true, "error": null, "permission": {"network": ["market.ourolabs.ai"], "write": [], "identity": ["shop"], "wallet": ["pay"], "pay_limit": 500000, "timeout": 120}}
 {"ts": 1796111992, "tool": "make_checkout", "version": 1, "passed": true, "error": null, "permission": {"network": [], "write": [], "identity": ["shop"], "wallet": ["sign_jwt"], "timeout": 30}}
+{"ts": 1796115830, "tool": "forum_post", "version": 1, "passed": true, "error": null, "permission": {"network": ["market.ourolabs.ai"], "write": [], "identity": ["shop"], "wallet": [], "timeout": 30}}
+{"ts": 1796116870, "tool": "catalog_goods", "version": 1, "passed": true, "error": null, "permission": {"network": ["market.ourolabs.ai"], "write": [], "identity": [], "wallet": [], "timeout": 60}}

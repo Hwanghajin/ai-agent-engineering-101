@@ -1,8 +1,8 @@
 {
  "fetch_url": {
-  "uses": 12,
+  "uses": 24,
   "fails": 0,
-  "last": 1796113250
+  "last": 1796116860
  },
  "write_card": {
   "uses": 1,
@@ -10,8 +10,23 @@
   "last": 1796111996
  },
  "inventory": {
+  "uses": 11,
+  "fails": 0,
+  "last": 1796118502
+ },
+ "supply_buy": {
+  "uses": 12,
+  "fails": 0,
+  "last": 1796116934
+ },
+ "forum_post": {
+  "uses": 2,
+  "fails": 0,
+  "last": 1796116941
+ },
+ "catalog_goods": {
   "uses": 3,
   "fails": 0,
-  "last": 1796113404
+  "last": 1796116927
  }
 }
